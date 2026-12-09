@@ -80,7 +80,7 @@
       ui.text(fold, opened ? 'curtain.invitationFold' : 'curtain.invitationExpand');
       if (opened) details.removeAttribute('inert'); else details.setAttribute('inert', '');
     }
-    cover.addEventListener('click', toggle);
+    card.addEventListener('click', toggle);
     fold.addEventListener('click', toggle);
     ui.overlay.open('invitation', {
       returnTo: opener, focus: cover,
@@ -93,51 +93,33 @@
     });
   }
   function openSurprise(opener) {
-    var el = U().el, heading = el('p', { class: 'label surprise-heading', id: 'surprise-heading' });
-    var labelled = BDAY.ui.text(heading, 'curtain.surprise');
+    var el = U().el;
     var close = BDAY.ui.ghost('letter.close', 'close-surprise', { hidden: false });
-    var image = el('img', { class: 'surprise-image', src: 'assets/images/bodoque.png', alt: BDAY.t('curtain.surpriseAlt') || '' });
-    var trigger = el('button', { class: 'surprise-trigger', type: 'button', 'aria-label': BDAY.t('curtain.surpriseAlt') || '' }, image);
-    var page = el('div', { class: 'surprise-page' }, el('div', { class: 'surprise-head' }, heading, close), trigger);
-    var overlay = null, taps = 0, revealed = false;
-    trigger.addEventListener('click', function () {
-      if (revealed) return;
-      taps++;
-      if (taps !== 5) return;
-      revealed = true;
-      var finalTitle = el('h2', { class: 'display surprise-final-title', id: 'surprise-final-title', 'aria-live': 'polite' });
-      BDAY.ui.text(finalTitle, 'curtain.surpriseFinalTitle');
-      var finalImage = el('img', { class: 'surprise-final-image', src: 'assets/images/fav.jpeg', alt: BDAY.t('curtain.surpriseFinalAlt') || '' });
-      var corner33 = el('img', { class: 'surprise-corner surprise-corner--33', src: 'assets/images/33.png', alt: '', 'aria-hidden': 'true' });
-      var cornerShirt = el('img', { class: 'surprise-corner surprise-corner--shirt', src: 'assets/images/lesb.jpeg', alt: '', 'aria-hidden': 'true' });
-      page.classList.add('surprise-page--final');
-      page.replaceChild(finalImage, trigger);
-      page.appendChild(corner33);
-      page.appendChild(cornerShirt);
-      page.appendChild(finalTitle);
-      heading.setAttribute('hidden', '');
-      overlay.setAttribute('aria-labelledby', 'surprise-final-title');
-      close.focus();
-      var turn = BDAY.env.reducedMotion ? '0deg' : '720deg';
-      U().animate(finalImage, [
-        { opacity: 0, transform: 'translate(-50%, -50%) scale(.08) rotate(' + turn + ')' },
-        { opacity: 1, transform: 'translate(-50%, -50%) scale(1) rotate(0deg)' }
-      ], { ms: BDAY.env.reducedMotion ? 150 : 1600, easing: U().EASE.out, fill: 'forwards', reduced: 'run' })
-        .then(function () {
-          finalTitle.classList.add('is-visible');
-          corner33.classList.add('is-visible');
-          cornerShirt.classList.add('is-visible');
-        });
-    });
+    var finalTitle = el('h2', { class: 'display surprise-final-title', id: 'surprise-final-title', 'aria-live': 'polite' });
+    BDAY.ui.text(finalTitle, 'curtain.surpriseFinalTitle');
+    var finalImage = el('img', { class: 'surprise-final-image', src: 'assets/images/fav.jpeg', alt: BDAY.t('curtain.surpriseFinalAlt') || '' });
+    var corner33 = el('img', { class: 'surprise-corner surprise-corner--33', src: 'assets/images/33.png', alt: '', 'aria-hidden': 'true' });
+    var cornerShirt = el('img', { class: 'surprise-corner surprise-corner--shirt', src: 'assets/images/lesb.jpeg', alt: '', 'aria-hidden': 'true' });
+    var page = el('div', { class: 'surprise-page surprise-page--final' },
+      el('div', { class: 'surprise-head' }, close), finalImage, corner33, cornerShirt, finalTitle);
     BDAY.ui.overlay.open('surprise', {
       returnTo: opener,
       focus: close,
       build: function (o) {
-        overlay = o;
-        if (labelled) overlay.setAttribute('aria-labelledby', 'surprise-heading');
-        overlay.appendChild(page);
+        o.setAttribute('aria-labelledby', 'surprise-final-title');
+        o.appendChild(page);
       }
     });
+    var turn = BDAY.env.reducedMotion ? '0deg' : '720deg';
+    U().animate(finalImage, [
+      { opacity: 0, transform: 'translate(-50%, -50%) scale(.08) rotate(' + turn + ')' },
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1) rotate(0deg)' }
+    ], { ms: BDAY.env.reducedMotion ? 150 : 1600, easing: U().EASE.out, fill: 'forwards', reduced: 'run' })
+      .then(function () {
+        finalTitle.classList.add('is-visible');
+        corner33.classList.add('is-visible');
+        cornerShirt.classList.add('is-visible');
+      });
   }
 
   /* ---- layout: measure the dock's final state in a hidden clone, then stand the lamp above it,

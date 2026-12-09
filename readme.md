@@ -24,6 +24,12 @@ Después de apagar las velas aparecen «Abre tu tarjeta (solo Pao)» e
 abre la invitación para los invitados y se puede cerrar sin salir del pastel.
 «Solo Pao» es una indicación, no una contraseña ni un control de acceso.
 
+Toca la portada de la invitación para abrirla y su interior para cerrarla.
+También conserva los botones para abrir/cerrar la tarjeta y salir del diálogo.
+Al final, «Sorpresa» abre directamente la animación a pantalla completa con
+`fav.jpeg`, las imágenes de las esquinas y «Felices 33 / Jesucrista Jesucrita»,
+sin Bodoque ni el paso de cinco toques.
+
 La analítica está desactivada: no se reutiliza el identificador de seguimiento
 del proyecto original.
 

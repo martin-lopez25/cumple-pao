@@ -272,7 +272,6 @@ que hemos construido.
       invitationLocation: "Ubicación: piso 1",
       invitationSignoff: "¡Les esperamos con mucho cariño!",
       surprise: "Sorpresa",
-      surpriseAlt: "Bodoque con un pastel de cumpleaños.",
       surpriseFinalTitle: "Felices 33\nJesucrista Jesucrita",
       surpriseFinalAlt: "Cartel que dice: Gracias por ser mi lesbiana favorita.",
       relight: "o vuelve a encender las velas",

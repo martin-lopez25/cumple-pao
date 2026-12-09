@@ -41,7 +41,7 @@
 .overlay--invitation .invitation-head .label,.overlay--invitation .invitation-head .ghost,
 .overlay--invitation .invitation-toggle{color:var(--c-wick)}
 .overlay .invitation-card{position:relative;width:min(80vw,420px);min-height:520px;background:var(--c-gaffer);
-  color:var(--c-wick);font:400 18px/1.45 var(--font-hand);perspective:2000px;
+  color:var(--c-wick);font:400 18px/1.45 var(--font-hand);perspective:2000px;cursor:pointer;
   box-shadow:inset 40px 0 50px rgba(0,0,0,.25),20px 0 60px rgba(0,0,0,.2)}
 .overlay .invitation-details{padding:28px 22px}
 .overlay .invitation-details h3{margin:0 0 20px;text-align:center;color:var(--c-tungsten);font:400 30px/1.15 var(--font-display)}
@@ -59,14 +59,8 @@
 /* ---- the surprise: one large image, framed by the shared overlay ---- */
 .overlay .surprise-page{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
 .overlay .surprise-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:min(100%, 900px)}
-.overlay .surprise-heading{margin:0}
-.overlay .surprise-trigger{display:block;width:min(100%, 900px);max-height:72vh;padding:0;border:0;background:transparent;cursor:pointer}
-.overlay .surprise-trigger:focus-visible{outline:var(--focus-ring);outline-offset:6px;border-radius:var(--r-card)}
-.overlay .surprise-image{display:block;width:100%;max-height:72vh;object-fit:contain;object-position:center}
-@supports (height:1dvh){ .overlay .surprise-image{max-height:72dvh} }
 .overlay .surprise-page--final .surprise-head{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + var(--sp-3));
   right:calc(env(safe-area-inset-right) + var(--gutter));width:auto}
-.overlay .surprise-page--final .surprise-heading{display:none}
 .overlay .surprise-final-image{position:fixed;z-index:1;left:50%;top:50%;width:100vw;height:100vh;max-width:none;max-height:none;
   object-fit:fill;object-position:center;transform:translate(-50%,-50%)}
 @supports (height:1dvh){ .overlay .surprise-final-image{height:100dvh} }

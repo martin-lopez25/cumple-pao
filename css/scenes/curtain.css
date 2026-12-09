@@ -34,6 +34,27 @@
 .scene-ui--curtain .curtain-extras{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);width:100%}
 @media (min-width:760px){ .scene-ui--curtain .curtain-acts{gap:var(--sp-5)} }   /* wider tapes tilt further at their ends */
 
+.curtain-gift{display:block;flex:none;width:112px;height:96px;padding:0;border:0;background:none;
+  cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.curtain-gift:focus-visible{outline:var(--focus-ring);outline-offset:6px;border-radius:var(--r-card)}
+.curtain-gift-box{position:relative;display:block;width:100%;height:100%;animation:curtain-gift-jump 1.8s ease-in-out infinite}
+.curtain-gift-body{position:absolute;left:16px;bottom:4px;width:80px;height:60px;border-radius:0 0 5% 5%;
+  background:linear-gradient(#762c2c,#ff0303);box-shadow:0 4px 8px rgba(0,0,0,.3)}
+.curtain-gift-body::after,.curtain-gift-lid::after{content:"";position:absolute;inset:0 auto 0 50%;width:20px;
+  transform:translateX(-50%);background:linear-gradient(#fff,#ffefa0)}
+.curtain-gift-lid{position:absolute;z-index:1;left:8px;bottom:60px;width:96px;height:18px;border-radius:5%;
+  background:#cc231e;box-shadow:0 8px 4px -4px rgba(0,0,0,.3)}
+.curtain-gift-bow::before,.curtain-gift-bow::after{content:"";position:absolute;bottom:100%;left:50%;
+  width:28px;height:24px;border:6px solid #fff;border-radius:50% 50% 0 50%}
+.curtain-gift-bow::before{transform:translateX(-100%) skew(10deg,10deg)}
+.curtain-gift-bow::after{transform:rotate(90deg) skew(10deg,10deg)}
+@keyframes curtain-gift-jump{
+  0%,65%,100%{transform:translateY(0) rotate(0deg)}
+  20%{transform:translateY(-12px) rotate(-5deg)}
+  40%{transform:translateY(-4px) rotate(5deg)}
+}
+@media (prefers-reduced-motion:reduce){ .curtain-gift-box{animation:none} }
+
 /* ---- the folding invitation, isolated from the site's other cards ---- */
 .overlay--invitation{background:var(--c-midnight);color:var(--c-wick)}
 .overlay .invitation-page{display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}

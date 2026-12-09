@@ -251,7 +251,11 @@
       replay = ui.tape('curtain.replay', 'replay');
       read = ui.tape('card.readAll', 'read-all', { variant: 'gaffer' });
       invitation = ui.tape('curtain.invitation', 'open-invitation', { variant: 'gaffer' });
-      surprise = ui.tape('curtain.surprise', 'open-surprise', { variant: 'gaffer' });
+      surprise = el('button', { type: 'button', class: 'curtain-gift', 'data-action': 'open-surprise',
+        'aria-label': ctx.t('curtain.surprise'), hidden: true },
+        el('span', { class: 'curtain-gift-box', 'aria-hidden': 'true' },
+          el('span', { class: 'curtain-gift-body' }),
+          el('span', { class: 'curtain-gift-lid' }, el('span', { class: 'curtain-gift-bow' }))));
       reply = c.replyLink ? ui.linkTape(c.from ? 'curtain.reply' : 'curtain.replyNoName', c.replyLink, 'reply') : null;
       relight = ui.ghost('curtain.relight', 'relight');
       controls().forEach(function (b) { b.setAttribute('data-part', b === read ? 'read' : 'ctl'); });

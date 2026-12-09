@@ -19,6 +19,9 @@ invitación y las fuentes de Google siguen necesitando conexión a Internet.
 Edita `config.js` para cambiar los textos y las fotos. La hora y la ubicación
 de la invitación siguen pendientes.
 
+La analítica está desactivada: no se reutiliza el identificador de seguimiento
+del proyecto original.
+
 ## Proyecto original
 
 # ⭐⭐ Give a star if you are helped by this repo 🙏⭐⭐

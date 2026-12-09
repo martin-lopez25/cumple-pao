@@ -159,7 +159,7 @@ que hemos construido.
 `,
 
   /* ---------- 8. Analítica (opcional) -------------------------------------- */
-  googleAnalyticsId: "G-8SQ2H9J48M",   // "" = no se carga ningún script de seguimiento
+  googleAnalyticsId: "",   // "" = no se carga ningún script de seguimiento
 
   /* ---------- 9. Cada palabra de la pantalla ------------------------------- */
   // Reescribe o traduce lo que quieras aquí abajo. Las palabras entre {llaves}

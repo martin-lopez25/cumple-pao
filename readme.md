@@ -13,11 +13,11 @@ El workflow sube únicamente `index.html`, `config.js`, `assets`, `css` y `js`.
 URL del sitio: https://martin-lopez25.github.io/cumple-pao/
 
 Las rutas de imágenes, música, estilos y scripts son relativas para funcionar
-bajo `/cumple-pao/`. Conserva esa regla al añadir archivos. La portada de la
-invitación y las fuentes de Google siguen necesitando conexión a Internet.
+bajo `/cumple-pao/`. Conserva esa regla al añadir archivos. Las fuentes de Google
+siguen necesitando conexión a Internet; la portada de Bodoque es una imagen local.
 
-Edita `config.js` para cambiar los textos y las fotos. La hora y la ubicación
-de la invitación siguen pendientes.
+Edita `config.js` para cambiar los textos y las fotos. La invitación usa el fondo
+oscuro del sitio e indica: día 9/12/2026, hora 5:00 pm y ubicación piso 1.
 
 Después de apagar las velas aparecen «Abre tu tarjeta (solo Pao)» e
 «Invitación». La primera continúa hacia las tarjetas personales; la segunda

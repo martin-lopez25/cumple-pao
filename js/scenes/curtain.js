@@ -68,7 +68,7 @@
       el('p', { class: 'invitation-signoff', text: BDAY.t('curtain.invitationSignoff') }));
     var cover = el('button', { type: 'button', class: 'invitation-cover', 'aria-expanded': 'false',
       'aria-controls': 'invitation-details', 'aria-label': BDAY.t('curtain.invitationOpen') },
-      el('img', { src: 'https://image.ibb.co/fYzTrb/lastofus.jpg', alt: '' }),
+      el('img', { src: 'assets/images/bodoque.png', alt: '' }),
       el('span', { text: BDAY.t('curtain.invitationTitle') }));
     var card = el('div', { class: 'invitation-card' }, details, cover);
     var fold = el('button', { type: 'button', class: 'ghost invitation-toggle', 'aria-expanded': 'false',

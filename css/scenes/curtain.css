@@ -35,23 +35,23 @@
 @media (min-width:760px){ .scene-ui--curtain .curtain-acts{gap:var(--sp-5)} }   /* wider tapes tilt further at their ends */
 
 /* ---- the folding invitation, isolated from the site's other cards ---- */
-.overlay--invitation{background:#FDE3A7;color:#013243}
+.overlay--invitation{background:var(--c-midnight);color:var(--c-wick)}
 .overlay .invitation-page{display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}
 .overlay .invitation-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:min(100%,560px)}
 .overlay--invitation .invitation-head .label,.overlay--invitation .invitation-head .ghost,
-.overlay--invitation .invitation-toggle{color:#013243}
-.overlay .invitation-card{position:relative;width:min(80vw,420px);min-height:520px;background:#e0e1dc;
-  color:#013243;font:400 18px/1.45 var(--font-hand);perspective:2000px;
+.overlay--invitation .invitation-toggle{color:var(--c-wick)}
+.overlay .invitation-card{position:relative;width:min(80vw,420px);min-height:520px;background:var(--c-gaffer);
+  color:var(--c-wick);font:400 18px/1.45 var(--font-hand);perspective:2000px;
   box-shadow:inset 40px 0 50px rgba(0,0,0,.25),20px 0 60px rgba(0,0,0,.2)}
 .overlay .invitation-details{padding:28px 22px}
-.overlay .invitation-details h3{margin:0 0 20px;text-align:center;color:#C0392B;font:400 30px/1.15 var(--font-display)}
+.overlay .invitation-details h3{margin:0 0 20px;text-align:center;color:var(--c-tungsten);font:400 30px/1.15 var(--font-display)}
 .overlay .invitation-details p{margin:0 0 12px}
 .overlay .invitation-signoff{text-align:right}
 .overlay .invitation-cover{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;
-  background:#e0e1dc;transform-origin:left;transform-style:preserve-3d;transition:transform .7s;backface-visibility:hidden}
-.overlay .invitation-cover img{display:block;width:100%;height:100%;object-fit:cover}
-.overlay .invitation-cover span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px;background:rgba(224,225,220,.95);
-  color:#C0392B;font:400 26px/1.15 var(--font-display)}
+  background:var(--c-midnight);transform-origin:left;transform-style:preserve-3d;transition:transform .7s;backface-visibility:hidden}
+.overlay .invitation-cover img{display:block;width:100%;height:100%;object-fit:contain}
+.overlay .invitation-cover span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px;background:rgba(var(--rgb-midnight),.95);
+  color:var(--c-tungsten);font:400 26px/1.15 var(--font-display)}
 .overlay .invitation-cover:focus-visible{outline:var(--focus-ring);outline-offset:4px}
 .overlay .invitation-card.is-open .invitation-cover{transform:rotateY(-95deg)}
 @media (prefers-reduced-motion:reduce){ .overlay .invitation-cover{transition:none} }

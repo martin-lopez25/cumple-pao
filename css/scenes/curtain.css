@@ -1,0 +1,98 @@
+/* css/scenes/curtain.css · scene 7 `curtain`: one light stays on (SPEC 2.7) · prefix curtain-
+   The ghost light stands in the stage root (curtain.js places it above the dock, bulb near 30 % / 34 %);
+   the bill and the ways forward sit in the dock. Only opacity ever animates (from JS); the glow is static. */
+
+/* ---- the ghost light ---- */
+.curtain-lamp{position:absolute;left:0;top:0;width:var(--sp-8);height:auto;overflow:visible;opacity:0;pointer-events:none}
+.curtain-glow,.curtain-bulb,.curtain-lit{opacity:0}
+.curtain-s-core{stop-color:var(--c-wick);stop-opacity:1}
+.curtain-s-wick{stop-color:var(--c-wick);stop-opacity:.92}
+.curtain-s-edge{stop-color:var(--c-tungsten);stop-opacity:.78}
+.curtain-s-hot{stop-color:var(--c-tungsten);stop-opacity:.62}
+.curtain-s-warm{stop-color:var(--c-tungsten);stop-opacity:.16}
+.curtain-s-off{stop-color:var(--c-tungsten);stop-opacity:0}
+.curtain-filament{stroke:var(--c-wick)}
+.curtain-wire{stroke:rgba(var(--rgb-wick), .55)}
+
+/* ---- the bill: direction, the title, the playbill, the credit ---- */
+.scene-ui--curtain .dock > .curtain-bill{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3);width:100%;max-width:none}
+.scene-ui--curtain .curtain-bill > *{max-width:var(--measure)}
+/* the title wraps greedily, so on a phone it echoes the peak: "Happy birthday," over her name, whatever its length
+   (balancing would leave "Happy" alone over "birthday, Al.") */
+.scene-ui--curtain .curtain-bill > .curtain-title{max-width:100%;margin:var(--sp-2) 0 var(--sp-4);overflow-wrap:anywhere;text-wrap:wrap}
+/* one long line tilted 3° drops about 20 px at its ends on wide screens: give it that much more air */
+@media (min-width:760px){ .scene-ui--curtain .curtain-bill > .curtain-title{margin:var(--sp-4) 0 var(--sp-5)} }
+/* a playbill that wraps breaks into even lines ("Opening night ·" over the date and time), never one stray word */
+.scene-ui--curtain .curtain-bill > .curtain-playbill{text-wrap:balance}
+
+.scene-ui--curtain .curtain-wait{visibility:hidden}   /* a line holds its place until its cue */
+
+/* ---- the ways forward: the replay tape, the gaffers in one row (the reply only when set), the ghost ---- */
+/* the gaps leave room for the 6 px focus ring around a tilted tape, so a ring never touches the tape next to it */
+.scene-ui--curtain .curtain-acts{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);margin-top:var(--sp-2)}
+.scene-ui--curtain .curtain-gaffers{gap:var(--sp-4) var(--sp-5)}
+.scene-ui--curtain .curtain-extras{display:flex;flex-direction:column;align-items:center;gap:var(--sp-4);width:100%}
+@media (min-width:760px){ .scene-ui--curtain .curtain-acts{gap:var(--sp-5)} }   /* wider tapes tilt further at their ends */
+
+/* ---- the folding invitation, isolated from the site's other cards ---- */
+.overlay--invitation{background:#FDE3A7;color:#013243}
+.overlay .invitation-page{display:flex;flex-direction:column;align-items:center;gap:var(--sp-6)}
+.overlay .invitation-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:min(100%,560px)}
+.overlay--invitation .invitation-head .label,.overlay--invitation .invitation-head .ghost,
+.overlay--invitation .invitation-toggle{color:#013243}
+.overlay .invitation-card{position:relative;width:min(80vw,420px);min-height:520px;background:#e0e1dc;
+  color:#013243;font:400 18px/1.45 var(--font-hand);perspective:2000px;
+  box-shadow:inset 40px 0 50px rgba(0,0,0,.25),20px 0 60px rgba(0,0,0,.2)}
+.overlay .invitation-details{padding:28px 22px}
+.overlay .invitation-details h3{margin:0 0 20px;text-align:center;color:#C0392B;font:400 30px/1.15 var(--font-display)}
+.overlay .invitation-details p{margin:0 0 12px}
+.overlay .invitation-signoff{text-align:right}
+.overlay .invitation-cover{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer;
+  background:#e0e1dc;transform-origin:left;transform-style:preserve-3d;transition:transform .7s;backface-visibility:hidden}
+.overlay .invitation-cover img{display:block;width:100%;height:100%;object-fit:cover}
+.overlay .invitation-cover span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px;background:rgba(224,225,220,.95);
+  color:#C0392B;font:400 26px/1.15 var(--font-display)}
+.overlay .invitation-cover:focus-visible{outline:var(--focus-ring);outline-offset:4px}
+.overlay .invitation-card.is-open .invitation-cover{transform:rotateY(-95deg)}
+@media (prefers-reduced-motion:reduce){ .overlay .invitation-cover{transition:none} }
+
+/* ---- the surprise: one large image, framed by the shared overlay ---- */
+.overlay .surprise-page{display:flex;flex-direction:column;align-items:center;gap:var(--sp-3)}
+.overlay .surprise-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);width:min(100%, 900px)}
+.overlay .surprise-heading{margin:0}
+.overlay .surprise-trigger{display:block;width:min(100%, 900px);max-height:72vh;padding:0;border:0;background:transparent;cursor:pointer}
+.overlay .surprise-trigger:focus-visible{outline:var(--focus-ring);outline-offset:6px;border-radius:var(--r-card)}
+.overlay .surprise-image{display:block;width:100%;max-height:72vh;object-fit:contain;object-position:center}
+@supports (height:1dvh){ .overlay .surprise-image{max-height:72dvh} }
+.overlay .surprise-page--final .surprise-head{position:fixed;z-index:3;top:calc(env(safe-area-inset-top) + var(--sp-3));
+  right:calc(env(safe-area-inset-right) + var(--gutter));width:auto}
+.overlay .surprise-page--final .surprise-heading{display:none}
+.overlay .surprise-final-image{position:fixed;z-index:1;left:50%;top:50%;width:100vw;height:100vh;max-width:none;max-height:none;
+  object-fit:fill;object-position:center;transform:translate(-50%,-50%)}
+@supports (height:1dvh){ .overlay .surprise-final-image{height:100dvh} }
+.overlay .surprise-corner{position:fixed;z-index:2;width:clamp(100px,24vw,260px);height:clamp(100px,30vh,320px);
+  object-fit:contain;opacity:0;pointer-events:none;transition:opacity 450ms var(--ease-out)}
+.overlay .surprise-corner--33{bottom:calc(env(safe-area-inset-bottom) + var(--sp-3));left:calc(env(safe-area-inset-left) + var(--sp-3))}
+.overlay .surprise-corner--shirt{right:calc(env(safe-area-inset-right) + var(--sp-3));top:calc(env(safe-area-inset-top) + var(--sp-3))}
+.overlay .surprise-corner.is-visible{opacity:.45}
+.overlay .surprise-final-title{position:fixed;z-index:3;left:var(--gutter);right:var(--gutter);
+  bottom:calc(5vh + env(safe-area-inset-bottom));font-size:clamp(2rem,8vw,5rem);line-height:1;
+  white-space:pre-line;opacity:0;transition:opacity 350ms var(--ease-out)}
+.overlay .surprise-final-title::first-line{color:#C0C0C0}
+.overlay .surprise-final-title.is-visible{opacity:1}
+
+/* short portrait phones (360 × 640): the bill and the ways forward close up so the ghost light keeps its room */
+@media (orientation:portrait) and (max-height:700px){
+  .scene-ui--curtain .dock > .curtain-bill{gap:var(--sp-2)}
+  .scene-ui--curtain .curtain-bill > .curtain-title{margin:var(--sp-1) 0 var(--sp-2)}
+  .scene-ui--curtain .curtain-acts{gap:var(--sp-3);margin-top:0}
+  .scene-ui--curtain .curtain-gaffers{row-gap:var(--sp-3)}
+}
+
+/* landscape phones: the lamp stands in the left 30 %; the bill and the ways forward share the rest, side by side */
+@media (orientation:landscape) and (max-height:500px){
+  .scene-ui--curtain{--curtain-lamp-share:25%;--curtain-acts-share:50%}
+  .scene-ui--curtain .dock{left:var(--curtain-lamp-share);width:auto;flex-direction:row;align-items:center;gap:var(--sp-5)}
+  .scene-ui--curtain .dock > .curtain-bill{flex:1 1 0;min-width:0}
+  .scene-ui--curtain .curtain-acts{flex:0 0 var(--curtain-acts-share);min-width:0;margin-top:0}   /* its share is held before the controls arrive */
+}

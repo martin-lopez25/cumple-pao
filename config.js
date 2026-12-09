@@ -232,7 +232,7 @@ que hemos construido.
     peak: {                                               // escena 5: tu nombre en luces
       title: "33\nFeliz cumpleaños,",
       wishMade: "(Deseo pedido a las {time}. No se lo cuentes a nadie.)",
-      openCard: "Abre tu tarjeta",
+      openCard: "Abre tu tarjeta (solo Pao)",
       encore: "Ilumina tu nombre otra vez",
       sr: "Feliz cumpleaños, {name}. Tu nombre está en luces.",
       srCustom: "Feliz cumpleaños, {name}. El cartel dice {lights}."

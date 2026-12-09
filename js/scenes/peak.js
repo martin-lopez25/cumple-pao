@@ -5,7 +5,7 @@
 (function (BDAY) {
   'use strict';
   var BUSY = /^(blackout|sing|writing)$/;
-  var C = null, shotEl = null, btn = null, cv = null, title = null, made = null, fwd = null;
+  var C = null, shotEl = null, btn = null, cv = null, title = null, made = null, fwd = null, invitation = null;
   var m = null, text = '', built = false, lastSz = null, pending = null;
   var fontsDone = false, probedDone = false, dipUntil = -1, reached = false, lateDone = false, early = false;
   var want = { kind: 'hidden' }, anim = null, run = null, conf = null, sprinkled = false;
@@ -344,6 +344,7 @@
     titleOff();
     if (made) made.hidden = true;
     if (fwd) fwd.hidden = true;
+    if (invitation) invitation.hidden = true;
     quietSign();
   }
   function srLine() {
@@ -435,6 +436,7 @@
     liveSign();
     BDAY.ui.chrome.mode('dim');
     C.phase('settled');
+    BDAY.ui.show(invitation);
     BDAY.ui.show(fwd, { focus: true });
   }
   /* a resize (or reduced motion switched on) after the write: straight to the end state, no confetti */
@@ -618,9 +620,10 @@
     BDAY.ui.text(title, 'peak.title');
     made = U().el('p', { class: 'direction peak-made', hidden: true });
     fwd = BDAY.ui.tape('peak.openCard', 'open-card');   // re-labelled on enter (lights-off with no cards)
+    invitation = BDAY.ui.tape('curtain.invitation', 'open-invitation', { variant: 'gaffer' });
     ctx.ui.insertBefore(title, ctx.dock);
     ctx.dock.appendChild(made);
-    ctx.dock.appendChild(fwd);
+    ctx.dock.appendChild(U().el('div', { class: 'dock__row' }, fwd, invitation));
     ctx.action('open-card', function () { ctx.next(); });
     ctx.action('lights-off', function () { ctx.next(); });
     ctx.action('encore', encore);

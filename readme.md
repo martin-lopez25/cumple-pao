@@ -19,6 +19,11 @@ invitación y las fuentes de Google siguen necesitando conexión a Internet.
 Edita `config.js` para cambiar los textos y las fotos. La hora y la ubicación
 de la invitación siguen pendientes.
 
+Después de apagar las velas aparecen «Abre tu tarjeta (solo Pao)» e
+«Invitación». La primera continúa hacia las tarjetas personales; la segunda
+abre la invitación para los invitados y se puede cerrar sin salir del pastel.
+«Solo Pao» es una indicación, no una contraseña ni un control de acceso.
+
 La analítica está desactivada: no se reutiliza el identificador de seguimiento
 del proyecto original.
 

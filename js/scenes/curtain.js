@@ -282,7 +282,6 @@
       ctx.action('replay', function () { BDAY.director.replay(); });
       ctx.action('relight', function () { BDAY.director.relight(); });
       ctx.action('open-surprise', openSurprise);
-      ctx.action('open-invitation', openInvitation);
     },
     enter: function (ctx) {
       var rd = ctx.reduced;
@@ -342,5 +341,6 @@
     }
   });
   BDAY.ui.onAction('close-surprise', function () { BDAY.ui.overlay.close(); });
+  BDAY.ui.onAction('open-invitation', openInvitation);
   BDAY.ui.onAction('close-invitation', function () { BDAY.ui.overlay.close(); });
 })(window.BDAY = window.BDAY || {});
